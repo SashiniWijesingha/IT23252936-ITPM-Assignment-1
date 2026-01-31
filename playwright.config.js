@@ -1,53 +1,87 @@
-const { defineConfig, devices } = require('@playwright/test');
+// @ts-check
+import { defineConfig, devices } from '@playwright/test';
 
-module.exports = defineConfig({
+/**
+ * Playwright test configuration
+ * https://playwright.dev/docs/test-configuration
+ */
+export default defineConfig({
+  // Location of test files
   testDir: './',
+
+  // Match all Playwright spec files
   testMatch: '**/*.spec.js',
-  
-  // Test execution settings
-  timeout: 60000,
-  expect: {
-    timeout: 10000
-  },
-  
-  // Run tests in parallel
-  fullyParallel: false,
-  workers: 1,
-  
-  // Retry failed tests
-  retries: 0,
-  
-  // Reporter configuration
-  reporter: [
-    ['html', { outputFolder: 'test-results/html-report' }],
-    ['json', { outputFile: 'test-results/test-results.json' }],
-    ['list']
-  ],
-  
-  // Browser and test settings
+
+  // Run tests in parallel where possible
+  fullyParallel: true,
+
+  // Fail CI builds if test.only is accidentally committed
+  forbidOnly: !!process.env.CI,
+
+  // Retry failed tests only in CI
+  retries: process.env.CI ? 2 : 0,
+
+  // Limit workers in CI, use full CPU locally
+  workers: process.env.CI ? 4 : "75%",
+  // workers: 1,
+  // workers: process.env.CI ? 2 : 2,
+
+
+  // Generate HTML test report
+  reporter: 'html',
+
+  // Shared settings for all test projects
   use: {
-    baseURL: 'https://www.swifttranslator.com/',
+    // Capture trace only on first retry of a failed test
     trace: 'on-first-retry',
-    screenshot: 'only-on-failure',
-    video: 'retain-on-failure',
-    
-    // Browser context options
-    viewport: { width: 1280, height: 720 },
-    ignoreHTTPSErrors: true,
-    
-    // Navigation timeout
+
+    // Timeouts tuned for external websites
     navigationTimeout: 30000,
-    actionTimeout: 15000
+    actionTimeout: 10000,
   },
 
-  // Configure browser projects
+  // Browser and device configurations
   projects: [
+    // {
+    //   name: 'chromium',
+    //   use: { ...devices['Desktop Chrome'] },
+    // },
+
+    // {
+    //   name: 'firefox',
+    //   use: { ...devices['Desktop Firefox'] },
+    // },
+
+    // {
+    //   name: 'webkit',
+    //   use: { ...devices['Desktop Safari'] },
+    // },
+
+    // {
+    //   name: 'Mobile Chrome',
+    //   use: { ...devices['Pixel 5'] },
+    // },
+
+    // {
+    //   name: 'Mobile Safari',
+    //   use: { ...devices['iPhone 12'] },
+    // },
+
+    // {
+    //   name: 'Microsoft Edge',
+    //   use: { ...devices['Desktop Edge'], channel: 'msedge' },
+    // },
+
     {
-      name: 'chromium',
-      use: { ...devices['Desktop Chrome'] },
-    }
+      name: 'Google Chrome',
+      use: { ...devices['Desktop Chrome'], channel: 'chrome' },
+    },
   ],
-  
-  // Output folder for test artifacts
-  outputDir: 'test-results/artifacts',
+
+  // Optional local dev server configuration
+  // webServer: {
+  //   command: 'npm run start',
+  //   url: 'http://localhost:3000',
+  //   reuseExistingServer: !process.env.CI,
+  // },
 });

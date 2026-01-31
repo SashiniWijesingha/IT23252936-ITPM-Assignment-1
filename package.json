@@ -5,8 +5,8 @@
   "main": "index.js",
   "scripts": {
     "test": "npx playwright test",
-    "test:headed": "playwright test --headed",
-    "test:ui": "playwright test --ui",
+    "head": "playwright test --headed",
+    "ui": "playwright test --ui",
     "test:debug": "playwright test --debug",
     "report": "playwright show-report"
   },
