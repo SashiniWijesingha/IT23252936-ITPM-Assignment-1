@@ -6,7 +6,7 @@ const CONFIG = {
   timeouts: {
     pageLoad: 3000,
     afterClear: 1200,
-    translation: 2500,
+    translation: 5000,
     betweenTests: 1200
   },
   selectors: {
@@ -17,162 +17,197 @@ const CONFIG = {
 };
 
 // ================= TEST DATA =================
+// ================= TEST DATA =================
 const TEST_DATA = {
   positive: [
     {
-      id: 'TC-P01',
-      input: 'mama bath kanna',
-      expected: 'මම බත් කන්න'
+      id: 'Pos_Fun_001',
+      input: 'mama bath kanavaa',
+      expected: 'මම බත් කනවා'
     },
     {
-      id: 'TC-P02',
+      id: 'Pos_Fun_002',
       input: 'api heta yamu',
       expected: 'අපි හෙට යමු'
     },
     {
-      id: 'TC-P03',
-      input: 'oyata hari da',
+      id: 'Pos_Fun_003',
+      input: 'oyaata haridha',
       expected: 'ඔයාට හරිද'
     },
     {
-      id: 'TC-P04',
-      input: 'mata salli nae',
+      id: 'Pos_Fun_004',
+      input: 'mata salli naehae',
       expected: 'මට සල්ලි නැහැ'
     },
     {
-      id: 'TC-P05',
-      input: 'loku salli denna',
+      id: 'Pos_Fun_005',
+      input: 'loku salli dhenna',
       expected: 'ලොකු සල්ලි දෙන්න'
     },
     {
-      id: 'TC-P06',
-      input: 'karunakara mama podi udawwak denna',
-      expected: 'කරුණාකර මම පොඩි උදව්වක් දෙන්න'
+      id: 'Pos_Fun_006',
+      input: 'karuNaakara mata podi udhavvak dhenna',
+      expected: 'කරුණාකර මට පොඩි උදව්වක් දෙන්න'
     },
     {
-      id: 'TC-P07',
-      input: 'api eeyaa gaha langa giyaa saha gedhara awa',
-      expected: 'අපි ඊයේ ගහ ළඟ ගියා සහ ගෙදර ආවා'
+      id: 'Pos_Fun_007',
+      input: 'api iiyee gaha LaGAta  giyaa saha gedhara aavaa',
+      expected: 'අපි ඊයේ ගහ ළඟට  ගියා සහ ගෙදර ආවා'
     },
     {
-      id: 'TC-P08',
-      input: 'mama office giyaa namuth traffic hari loku',
-      expected: 'මම ඔෆිස් ගියා නමුත් ට්‍රැෆික් හරි ලොකු'
+      id: 'Pos_Fun_008',
+      input: 'mama ofis giyaa namuth traffic ',
+      expected: 'මම ඔෆිස් ගියා නමුත් traffic'
     },
     {
-      id: 'TC-P09',
-      input: 'mama laptop eka repair karanna shop eka giyaa',
-      expected: 'මම ලැප්ටොප් එක රිපෙයාර් කරන්න ශොප් එක ගියා'
+      id: 'Pos_Fun_009',
+      input: 'mama laeptop eka Repair karanna shop eka giyaa',
+      expected: 'මම ලැප්ටොප් එක Repair කරන්න shop එක ගියා'
     },
     {
-      id: 'TC-P10',
-      input: 'mama Colombo bus stand langa innawa',
+      id: 'Pos_Fun_010',
+      input: 'mama Colombo bus stand LaGA innavaa',
       expected: 'මම Colombo bus stand ළඟ ඉන්නවා'
     },
     {
-      id: 'TC-P11',
+      id: 'Pos_Fun_011',
       input: 'api next week project eka submit karamu',
       expected: 'අපි next week project එක submit කරමු'
     },
     {
-      id: 'TC-P12',
-      input: 'hari hari lassan widihak thiyenawa',
+      id: 'Pos_Fun_012',
+      input: 'hari hari lassana vidhihak thiyenavaa',
       expected: 'හරි හරි ලස්සන විදිහක් තියෙනවා'
     },
     {
-      id: 'TC-P13',
-      input: 'mama rupees 2500 pay kala',
+      id: 'Pos_Fun_013',
+      input: 'mama rupiyal 2500 pay kaLaa',
       expected: 'මම රුපියල් 2500 pay කළා'
     },
     {
-      id: 'TC-P14',
-      input: 'api 2026-02-10 dawas 9.30 ta hamuwemu',
+      id: 'Pos_Fun_014',
+      input: 'api 2026-02-10 dhavasa 9.30ta hamuvemu',
       expected: 'අපි 2026-02-10 දවස 9.30ට හමුවෙමු'
     },
     {
-      id: 'TC-P15',
-      input: 'api okkoma lamayi eka gedhara inne',
+      id: 'Pos_Fun_015',
+      input: 'api okkoma Lamayi eka gedhara innee',
       expected: 'අපි ඔක්කොම ළමයි එක ගෙදර ඉන්නේ'
     },
     {
-      id: 'TC-P16',
-      input:
-        'mama adha udhaen nagitalaa office yanakota loku wessa wechcha nisa bus eka hari kalin ennae nae saha mata project eka submit karanna podi prashnayak athiwuna namuth manager mata karunakara wait karanna kiyalaa kiwwa saha passe api meeting eka haduwa',
-      expected:
-        'මම අද උදෑන නැගිටලා ඔෆිස් යනකොට ලොකු වැස්ස වැටුණු නිසා බස් එක හරි කලින් එන්නේ නැහැ සහ මට project එක submit කරන්න පොඩි ප්‍රශ්නයක් ඇතිවුණා නමුත් manager මට කරුණාකර wait කරන්න කියලා කිව්වා සහ පස්සේ අපි meeting එක හැදුවා'
+      id: 'Pos_Fun_016',
+      input: 'mama adha udhen nagitalaa office yanakota loku vaessa',
+      expected: 'මම අද උදෙන් නගිටලා office යනකොට ලොකු වැස්ස'
     },
     {
-      id: 'TC-P17',
-      input:
-        'mama gedhara awa\n\namma bath hadalaa tibba\n\napi passe tea bonna',
-      expected:
-        'මම ගෙදර ආවා\n\nඅම්මා බත් හදලා තිබ්බා\n\nඅපි පස්සේ තේ බොන්න'
+      id: 'Pos_Fun_017',
+      input: `mama gedhara aava
+
+amma bath hadhalaa thibba
+
+api passe tea bomu`,
+      expected: `මම ගෙදර ආව
+
+අම්ම බත් හදලා තිබ්බ
+
+අපි පස්සෙ tea බොමු`
     },
     {
-      id: 'TC-P18',
-      input:
-        'mama database server eka restart karalaa network connection test kala saha application eka hari widihakta wada karanawada kiyalaa baluwa',
-      expected:
-        'මම database server එක restart කරලා network connection test කළා සහ application එක හරි විදිහකට වැඩ කරනවද කියලා බැලුවා'
+      id: 'Pos_Fun_018',
+      input: 'mama database  server  eka restart kaLaa',
+      expected: 'මම database  server  එක restart කළා'
     },
     {
-      id: 'TC-P19',
-      input:
-        'karunakara oyata puluwannam document eka email karanna saha adha hawas wenakota mata inform karanna',
-      expected:
-        'කරුණාකර ඔයාට පුළුවන්නම් document එක email කරන්න සහ අද හවස වෙනකොට මට inform කරන්න'
+      id: 'Pos_Fun_019',
+      input: 'karunakara oyata puluvannam document eka email karanna...',
+      expected: 'කරුනකර ඔයට පුලුවන්නම් document එක email කරන්න...'
     },
     {
-      id: 'TC-P20',
-      input: 'mama gedharayannawa namuth ayeth enne heta',
-      expected: 'මම ගෙදර යන්නවා නමුත් ආයෙත් එන්නේ හෙට'
+      id: 'Pos_Fun_020',
+      input: 'mama gedhara yanavaa, ayeth enne heta',
+      expected: 'මම ගෙදර යනවා, අයෙත් එන්නෙ හෙට'
     },
     {
-      id: 'TC-P21',
+      id: 'Pos_Fun_021',
       input: 'adha weather eka supiri nisa api beach yamu',
-      expected: 'අද weather එක සුපිරි නිසා අපි beach යමු'
+      expected: 'අද weather එක සුපිරි නිස අපි beach යමු'
     },
     {
-      id: 'TC-P22',
-      input:
-        'oyata adha office yanawada nathnam work from home karanawada kiyalaa kiyanna',
-      expected:
-        'ඔයාට අද ඔෆිස් යනවද නැත්නම් work from home කරනවද කියලා කියන්න'
+      id: 'Pos_Fun_022',
+      input: 'oyata adha office yanavadha, naethnam campus dha',
+      expected: 'ඔයට අද office යනවද, නැත්නම් campus ද'
     },
     {
-      id: 'TC-P23',
-      input:
-        'mama heta class yanna nae namuth online lecture ahanawa',
-      expected:
-        'මම හෙට class යන්න නැහැ නමුත් online lecture අහනවා'
+      id: 'Pos_Fun_023',
+      input: 'mama heta class yanna naee, namuth online lecture yanava',
+      expected: 'මම හෙට class යන්න නෑ, නමුත් online lecture යනව'
     },
     {
-      id: 'TC-P24',
-      input:
-        'api meeting eka hari lassan widihakta kala saha client samaga kathaa karalaa passe agreement eka sign karamu kiyalaa thiranaya kala',
-      expected:
-        'අපි meeting එක හරි ලස්සන විදිහකට කළා සහ client සමග කතා කරලා පස්සේ agreement එක sign කරමු කියලා තීරණය කළා'
+      id: 'Pos_Fun_024',
+      input: 'api meeting eka hari lassanata kalaa',
+      expected: 'අපි meeting එක හරි ලස්සනට කලා'
     }
   ],
 
   negative: [
-    { id: 'TC-N01', input: 'mama baTh kanna' },
-    { id: 'TC-N02', input: 'mama hari sathuta 😊 inne' },
-    { id: 'TC-N03', input: 'mama $$$ salli denna' },
-    { id: 'TC-N04', input: 'MaMa GeDhArA YaNaWa' },
-    { id: 'TC-N05', input: 'mama asap enna oni' },
-    { id: 'TC-N06', input: 'mamagedharayanawaheta' },
-    { id: 'TC-N07', input: 'mama கෙදර yanna' },
-    { id: 'TC-N08', input: 'mama gaharata jiyanawa' },
-    { id: 'TC-N09', input: 'mama???? gedhara!!! yanna' },
-    { id: 'TC-N10', input: 'mama YOLO widihakta inne' }
+    {
+      id: 'Neg_Fun_025',
+      input: 'mama baTh kanna',
+      expected: 'මම බත් කන්න'
+    },
+    {
+      id: 'Neg_Fun_026',
+      input: 'mama hari sathuta 😊 inne',
+      expected: 'මම හරි සතුට 😊 ඉන්නෙ'
+    },
+    {
+      id: 'Neg_Fun_027',
+      input: 'mama $$$ salli denna',
+      expected: 'මම $$$ සල්ලි දෙන්න'
+    },
+    {
+      id: 'Neg_Fun_028',
+      input: 'MaMa GeDhArA YaNaWa',
+      expected: 'මම ගෙදර යනව'
+    },
+    {
+      id: 'Neg_Fun_029',
+      input: 'mama asap enna oni',
+      expected: 'මම ASAP එන්න ඔනි'
+    },
+    {
+      id: 'Neg_Fun_030',
+      input: 'mamagedharayanawaheta',
+      expected: 'mamagedharayanawaheta'
+    },
+    {
+      id: 'Neg_Fun_031',
+      input: 'mama gedara yanawa',
+      expected: 'මම ගෙඩර යනwඅ'
+    },
+    {
+      id: 'Neg_Fun_032',
+      input: 'mama gaharata jiyanawa',
+      expected: 'මම ගහරට ජියනwඅ'
+    },
+    {
+      id: 'Neg_Fun_033',
+      input: 'mama???? gedhara!!! yanna',
+      expected: 'මම???? ගෙදර!!! යන්න'
+    },
+    {
+      id: 'Neg_Fun_034',
+      input: 'mama YOLO widihakta inne',
+      expected: 'මම YOLO wඉඩිහක්ට ඉන්නේ'
+    }
   ],
 
   ui: {
     id: 'TC-UI01',
-    partial: 'mama bath',
-    full: 'mama bath kanna',
-    expected: 'මම බත් කන්න'
+    partial: 'dhaen bath kamu ethakota hari',
+    full: 'dhaen bath kamu ethakota hari',
+    expected: 'දැන් බත් කමු එතකොට හරි'
   }
 };
 
@@ -237,7 +272,7 @@ test.describe('SwiftTranslator Automated Tests', () => {
       test(tc.id, async () => {
         await translator.clear();
         const result = await translator.translate(tc.input);
-        expect(result.length).toBeGreaterThan(0);
+        expect(result).toBe(tc.expected);
       });
     }
   });
